@@ -1,0 +1,67 @@
+Git Commands:- 
+
+1. To establish connection with git account
+	
+	git config --global user.name "Your Name"
+	git config --global user.email "your_email@example.com"
+	
+	generating ssh key pair for github account:
+	
+		ssh-keygen -t rsa -C "your_email@example.com"
+		
+		Press Enter to accept the default file location and, optionally, enter a secure passphrase when prompted. 
+		Mine is pikachu
+		
+		o/p:- 
+			Generating public/private rsa key pair.
+			Enter file in which to save the key (C:\Users\shoai/.ssh/id_rsa): GithubAccess
+			Enter passphrase (empty for no passphrase): (pikachu)
+			Enter same passphrase again: (pikachu)
+			Your identification has been saved in GithubAccess
+			Your public key has been saved in GithubAccess.pub
+			The key fingerprint is:
+			SHA256:eMdj2tkO6ESD7Py/aOokeE6DzLhX8ijKj+jGSy0KBtg shoaib.shk711@gmail.com
+			
+	Copy the content of public key file (~/.ssh/id_rsa.pub):- (here modify since you gave extra file name as GithubAccess)
+		notepad ~/.ssh/id_rsa.pub (C:\Users\shoai\OneDrive\Desktop\CodingProjects) -> you can find your file in this path
+		
+	Log in to github
+	settings -> ssh and gpg keys
+	new ssh key -> give title -> paste the full public key 
+	
+	***Note*** :- 2 files are created, the regular file is the private kay -> do not give that anywhere, that is for the local machine
+				  2nd File, which is originally in the ms publisher format (open as notepad or something) has the public key
+				  
+	verify the connection:- 
+		ssh -T git@github.com
+		
+	if fails:- (run on git bash) (separate commands for cmder, chk google for that)
+		eval $(ssh-agent -s)
+		ssh-add GithubAccess
+		should be successufl after entering the passphrase, test with ssh -T git@github.com
+	
+	UPDATE:- the above step worked in git bash but not in cmder, 
+			executed a few commands in Administrator mode to manually start the ssh agent:- 
+			sc config ssh-agent start= auto
+			sc start ssh-agent
+			
+			then, 
+			ssh-add GithubAccess
+	will have to do the final step everytime we restart the machine, 
+	better to create a file config and store key permamnently there.  (need to research more... )
+	
+	resolution:- created a config file in .ssh (to tell the default folder to actually llok into codingProject folder) 
+		execute set GIT_SSH_COMMAND=ssh -i "C:\Users\shoai\OneDrive\Desktop\CodingProjects\GithubAccess" to point it to config
+	
+	okay...so new edit... its better to put the keys in the .ssh folder(no shit sherlock) since right now its in a non conventional one 
+	drive folder which can cause breaks in the future,
+	if, and its not globally accepted. 
+		FINALLY =====> QUICK FIX ====> 
+			git config --global core.sshCommand "C:/Windows/System32/OpenSSH/ssh.exe -i C:/Users/shoai/.ssh/GithubAccess -o IdentitiesOnly=yes
+	
+	
+	
+	
+			
+
+	
